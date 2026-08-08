@@ -27,7 +27,6 @@ const docs = defineCollection({
     // blog
     date: z.coerce.date().optional(),
     // instance profiles
-    instance_number: z.number().optional(),
     check: z.string().optional(),
     upstream: z.url().optional(),
   }),

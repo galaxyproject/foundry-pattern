@@ -43,7 +43,7 @@ two encodings of one fact drift, and the one in `tags` is the one nothing valida
 
 **A shared facet key is not a shared meaning.** The first two registries both declare `topic`,
 and they mean different things — one groups pattern maps, the other sits beneath a `domain`.
-The third instance does not declare it at all. Facets every instance uses are shown first with
+The TDA Bioinformatics Foundry does not declare it at all. Facets every instance uses are shown first with
 their descriptions side by side; partial overlaps remain visible in the per-instance views.
 That distinction is exactly what otherwise gets lost when someone assumes a key transfers.
 

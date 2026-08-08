@@ -197,9 +197,11 @@ is the [[skills-package-not-source|knowing ≠ gating]] distinction the Case tur
 at from stewardship rather than economics. In the [[galaxy-workflow-foundry|Galaxy instance]]
 the check is a deterministic CLI validating the gxformat2 community standard — hallucinated
 tool IDs caught mechanically. In the [[statistical-genomics-foundry|stat-gen instance]] it is
-a constructed empirical referee enforcing methods-and-reporting standards pinned by DOI. Both are R1.3 with teeth: not "we are aware of the standard" but "the artifact
-does not ship until it meets the standard." FAIR asks artifacts to *meet* community
-standards. The enforced check is the machinery that makes "meet" enforceable instead of
+an authored referee direction: cast skills critique known invalidity patterns today, while the
+stronger design constructs empirical calibration against methods-and-reporting standards pinned by
+DOI. Galaxy demonstrates the complete R1.3 gate today; Statistical Genomics demonstrates the
+domain-shaped mechanism and the remaining distance to enforcement. FAIR asks artifacts to *meet*
+community standards. The enforced check is the machinery that makes "meet" enforceable instead of
 aspirational.
 
 **R1 — accurate attributes.** The adjective that matters in R1 is *accurate*, and it is

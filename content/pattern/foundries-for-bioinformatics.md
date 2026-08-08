@@ -155,7 +155,8 @@ modes:
 
 The last check cannot be generalized away. The
 [[galaxy-workflow-foundry|Galaxy Workflow Foundry]] can call a deterministic workflow validator.
-The [[statistical-genomics-foundry|Statistical Genomics Foundry]] must construct an empirical referee.
+The [[statistical-genomics-foundry|Statistical Genomics Foundry]] casts critique/referee skills and
+is working toward a stronger empirically calibrated referee.
 The TDA Foundry currently has reproducible environments and evidence-bearing replication while its
 domain-correctness check is still evolving. Extensive build validation should never be relabeled as
 a scientific verdict.
