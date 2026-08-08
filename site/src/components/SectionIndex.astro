@@ -17,7 +17,6 @@ const entries = (await getCollection("docs", (e) => e.data.section === section))
 
 function badgeFor(data: any): string | undefined {
   if (data.order === 1 && (section === "case" || section === "blog")) return "flagship";
-  if (data.instance_number) return `instance #${data.instance_number}`;
   return undefined;
 }
 ---

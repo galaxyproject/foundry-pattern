@@ -10,19 +10,18 @@ It also makes a case: **agent skills should be a *packaging* format, not a *sour
 format.** The skill is a compile target cast from an inspectable knowledge base; the
 knowledge base — not the skill — is the source of record.
 
-The pattern now has three concrete instances. It first earned its abstraction at the diff
-between the first two; the third is the active falsification and hardening exercise — narrowing
-the **substrate** to what actually transfers while improving shared contracts for the earlier
-instances:
+The pattern now has three concrete instances. The Galaxy and Statistical Genomics comparison first
+exposed the abstraction; TDA is the active falsification and hardening exercise—narrowing the
+**substrate** to what actually transfers while improving shared contracts for the other instances:
 
-- **Instance #1 — the [Galaxy Workflow Foundry](https://galaxyproject.github.io/foundry/)**:
+- **The [Galaxy Workflow Foundry](https://galaxyproject.github.io/foundry/)**:
   extends with *pipelines* (sequential construction) and a deterministic CLI check
   (`gxwf` parses and validates) — *the rails*.
-- **Instance #3 — the [TDA Bioinformatics Foundry](https://jmchilton.github.io/bio-topo-foundry/)**:
+- **The [TDA Bioinformatics Foundry](https://jmchilton.github.io/bio-topo-foundry/)**:
   the rigorous reference build, connecting frontier TDA research to reproducible environments,
   replication evidence, packaging, and eventual Galaxy delivery while hardening the shared substrate.
-- **Instance #2 — the Statistical Genomics Foundry**: extends with an empirical referee
-  check (`analyze → referee → revise`, *doing never self-certifies*) — *the gate*.
+- **The Statistical Genomics Foundry**: casts critique/referee skills today and works toward
+  empirical calibration strong enough to make *doing never self-certify*.
 
 The generated catalogs compute what is shared across all three rather than preserving an N=2
 claim by hand. What varies is what each domain extends the substrate with.

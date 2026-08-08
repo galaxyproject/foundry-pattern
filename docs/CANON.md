@@ -14,7 +14,7 @@ how the stable pattern composes with scientific sources, executable environments
 citation evidence, and domain checks without promoting those choices into universal substrate.
 The concrete projects are
 "instances"; this site is the pattern they share. The pattern first earned its abstraction
-at the original N=2 **diff**. The third instance is the active falsification and hardening
+at the original N=2 **diff**. The TDA Bioinformatics Foundry is the active falsification and hardening
 exercise: what survives all three is the **substrate**, while each domain's additions are its
 **extension**. The pattern is a substrate to extend, not a cookie cutter — meant to be
 *applied and extended* per domain, never stamped out.
@@ -32,8 +32,8 @@ Three products under one roof:
 
 - **The Foundry Pattern** — the pattern this site documents. Capitalized.
 - **A Foundry** / **an instance** — a concrete project applying the pattern. The current
-  instances are **the Galaxy Workflow Foundry** (instance #1), **the Statistical Genomics
-  Foundry** (instance #2), and **the TDA Bioinformatics Foundry** (instance #3). In reader-facing
+  instances are **the Galaxy Workflow Foundry**, **the Statistical Genomics Foundry**, and
+  **the TDA Bioinformatics Foundry**. In reader-facing
   lists, put TDA before Statistical Genomics: TDA is the active rigorous reference build, and
   shared improvements now flow back from it into SGF.
 - Avoid "Foundry" bare when you mean the pattern; say "the Foundry Pattern."
@@ -70,7 +70,7 @@ slots — another Foundry will need its own. **Do not hoist instance terms into 
 pattern vocabulary.** In particular:
 
 - **Pipelines belong to the Galaxy Workflow Foundry.** An ordered sequence of Molds for an
-  inherently sequential task (workflow construction). A composition extension; instance #2
+  inherently sequential task (workflow construction). A composition extension; Statistical Genomics
   (Mold-primary) needs none. Not part of the substrate.
 - **"The gate" belongs to the Statistical Genomics Foundry.** It is that instance's name
   for its external check.
@@ -98,11 +98,11 @@ by domain and there is no universal "gate":
   `tool_state`) are caught *mechanically*, not by prose caveats. A parser you call.
 - **Statistical Genomics Foundry — "the gate" / an empirical referee ("doing never
   self-certifies").** No CLI can decide "is this statistical method valid," so the check is
-  itself *authored knowledge cast into a skill*: an `analyze → referee → revise` loop.
-  Analysis may not terminate in self-certification; it must hand off to a referee whose
-  verdict gates certification. The referee both *critiques* (reasons about known invalidity
-  patterns) and *calibrates* (constructs and runs an empirical check — permutation under
-  the null, simulation-under-truth, calibration). A deliverable you construct.
+  *authored knowledge cast into a skill*. Its current casts primarily *critique* known
+  invalidity patterns. The stronger `analyze → referee → revise` form also *calibrates* by
+  constructing and running an empirical check—permutation under the null,
+  simulation-under-truth, or another field-appropriate test. State clearly that critique ships
+  today while that calibration strength remains the target.
 - **TDA Bioinformatics Foundry — evolving.** Reproducible environments and evidence-bearing
   replication are its current teeth while its domain correctness check is still being derived.
   Say that plainly; do not relabel its extensive build validation as a scientific verdict.

@@ -1,23 +1,22 @@
 ---
 title: TDA Bioinformatics Foundry
-description: "Instance #3 — the rigorous reference build, hardening topological data analysis methods into reproducible bioinformatics tools and workflows while improving the shared substrate."
+description: "The rigorous reference build, hardening topological data analysis methods into reproducible bioinformatics tools and workflows while improving the shared substrate."
 section: instances
 order: 2
-instance_number: 3
 check: evolving — reproducible environments and evidence-bearing replication provide the current teeth
 upstream: https://jmchilton.github.io/bio-topo-foundry/
 ---
 
 # TDA Bioinformatics Foundry
 
-**Instance #3 — and the active reference build.** This is the newest Foundry, but it is now the clearest implementation of the shared substrate. It is being built as a falsification exercise: every new need must remain domain knowledge or explicit instance policy, reuse an existing shared mechanism, or improve and extract a real cross-instance contract. The direction of convergence now runs from this instance back into the Statistical Genomics Foundry, not the other way around.
+**The active reference build.** This is now the clearest implementation of the shared substrate. It is being built as a falsification exercise: every new need must remain domain knowledge or explicit instance policy, reuse an existing shared mechanism, or improve and extract a real cross-instance contract. The direction of convergence now runs from this Foundry back into the Statistical Genomics Foundry, not the other way around.
 
 > Explore the live reader: **<https://jmchilton.github.io/bio-topo-foundry/>**
 > Follow the implementation: **<https://github.com/jmchilton/bio-topo-foundry>**
 
 ## Domain
 
-Harden topological data analysis and topological deep learning into reproducible bioinformatics practice. The corpus connects frontier methods and papers to the software that implements them, runnable biopixi environments, packaging recipes, replication evidence, and eventually Galaxy tools, workflows, and training. Its maturation arc is **frontier → hardening → delivery** rather than Statistical Genomics' referee gate.
+Harden topological data analysis and topological deep learning into reproducible bioinformatics practice. The corpus connects frontier methods and papers to the software that implements them, runnable biopixi environments, packaging recipes, replication evidence, and eventually Galaxy tools, workflows, and training. Its maturation arc is **frontier → hardening → delivery** rather than Statistical Genomics' referee-centered organization.
 
 ## Why it is the reference build
 
