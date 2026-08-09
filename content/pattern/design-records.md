@@ -241,10 +241,9 @@ set out.
 ### Honest gaps are architecture
 
 A record may describe a **commitment** before the machinery exists, provided it says which parts
-are deferred. The Statistical Genomics Foundry's build record describes the checks and generators
-that run today; its casting record opens by saying that no caster, cast tree, or bundle exists.
-Those statements do not conflict. Together they keep a designed boundary from masquerading as
-shipped machinery.
+are deferred. The TDA Bioinformatics Foundry's build record describes the checks and generators
+that run today while stating plainly that casting is not implemented. That distinction keeps a
+designed boundary from masquerading as shipped machinery.
 
 Use present tense only for behavior a contributor can inspect or run. A record that can only be
 written by inspecting something built waits until that thing is built. When deferred machinery

@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { parseKindManifest } from '@galaxy-foundry/kind-manifest';
@@ -71,6 +74,27 @@ const instance = (
     source: { repo: `org/${slug}`, path: 'kinds.generated.json', revision: 'abc1234' },
   },
   tags: { facets },
+});
+
+describe('instance presentation', () => {
+  it('does not assign chronological numbers to Foundries', () => {
+    const instanceDir = path.resolve(process.cwd(), '../content/instances');
+    const profiles = fs
+      .readdirSync(instanceDir)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => fs.readFileSync(path.join(instanceDir, file), 'utf8'));
+
+    for (const source of profiles) {
+      expect(source).not.toMatch(/^instance_number:/m);
+      expect(source).not.toMatch(/\bInstance\s+#\d/i);
+    }
+
+    const sectionIndex = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/SectionIndex.astro'),
+      'utf8',
+    );
+    expect(sectionIndex).not.toContain('instance_number');
+  });
 });
 
 describe('kindRows', () => {
@@ -289,7 +313,7 @@ describe('the vendored corpus', () => {
     }
   });
 
-  // The claim under the catalog's "Same kind, different shape" banner. The third instance adds
+  // The claim under the catalog's "Same kind, different shape" banner. The TDA Foundry adds
   // a flat `paper` beside SGF's directory form; `pattern` remains the original two-way split.
   it('keeps the corpus-pinned list of kinds with differing layouts', () => {
     expect(shapeDifferences(rows)).toEqual(['paper', 'pattern']);

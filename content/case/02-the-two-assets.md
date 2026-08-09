@@ -131,10 +131,10 @@ instances show why:
   identifiers cannot be talked past; the workflow does not pass until the external
   validator accepts it.
 - In the [[statistical-genomics-foundry]], no parser can decide whether a statistical
-  method is valid for a particular analysis. Its authored referee Molds therefore
-  combine **critique** of known failure patterns with **calibration** through
-  permutation, simulation, or negative controls. Those procedures exist in the source
-  system today; they become runtime gates when casting is implemented.
+  method is valid for a particular analysis. Its current cast referee skills primarily
+  **critique** known failure patterns. The stronger form adds **calibration** through
+  permutation, simulation, or negative controls; that empirical strength remains the
+  target rather than a completed gate across the current Mold set.
 
 These are opposite implementations of the same responsibility: produce evidence that
 does not reduce to the model's own assurance. The statistical-genomics approach also

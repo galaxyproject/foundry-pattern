@@ -1,16 +1,15 @@
 ---
 title: Galaxy Workflow Foundry
-description: 'Instance #1 — converts papers, Nextflow, and CWL into validated Galaxy workflows, checked by a deterministic CLI ("the rails").'
+description: 'Converts papers, Nextflow, and CWL into validated Galaxy workflows, checked by a deterministic CLI ("the rails").'
 section: instances
 order: 1
-instance_number: 1
 check: deterministic CLI (gxwf) — "the rails"
 upstream: https://galaxyproject.github.io/foundry/
 ---
 
 # Galaxy Workflow Foundry
 
-**Instance #1.** The first and more-built Foundry — the one the pattern was abstracted *from*.
+The original Foundry—the implementation from which the pattern was first abstracted.
 
 > Read the instance's own site: **<https://galaxyproject.github.io/foundry/>**
 
@@ -38,4 +37,4 @@ The more mature instance. The spine is in place — content types, validator wit
 
 ---
 
-See the [[topological-data-analysis-bioinformatics-foundry|TDA Bioinformatics Foundry]] for the active rigorous reference build, then [[the-diff]] for the original comparison with instance #2's *constructed empirical referee*. For the substrate now tested across all three, see [[anatomy-of-an-instance]].
+See the [[topological-data-analysis-bioinformatics-foundry|TDA Bioinformatics Foundry]] for the active rigorous reference build, then [[the-diff]] for the comparison with Statistical Genomics' cast referee skills and empirical-calibration target. For the substrate now tested across all three, see [[anatomy-of-an-instance]].
