@@ -11,6 +11,15 @@ A Foundry is an inspectable, human-readable knowledge base of deep domain knowle
 
 Where [[the-diff]] first earned the abstraction comparatively (hold the original two instances side by side, then pressure the result with the third), this page earns it descriptively: walk the anatomy once, and mark each part shared or domain-added. For the underlying model and term definitions, see [[the-model]] and the [[glossary]].
 
+<figure class="not-prose foundry-responsibility-rings" aria-labelledby="foundry-responsibility-rings-caption" data-pagefind-ignore>
+  <div class="foundry-rings-scroll" role="region" aria-label="Foundry responsibility-ring diagram; scroll horizontally on a narrow screen" tabindex="0">
+    <img src="../../diagrams/foundry-concentric-responsibilities.svg" alt="Three concentric responsibility rings: the Foundry Pattern at the center, shared foundry-lib and implementation mechanics around it, and the domain-owned application layer on the outside." width="960" height="720" />
+  </div>
+  <figcaption id="foundry-responsibility-rings-caption">
+    The center defines the invariant, the middle implements reusable mechanics, and the large outer layer is where a Foundry earns its domain-specific meaning.
+  </figcaption>
+</figure>
+
 ## At a glance
 
 | Pattern term or principle | Your domain decides | Evidence it is working |

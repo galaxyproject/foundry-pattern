@@ -1,12 +1,349 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import SectionIndex from "../../components/SectionIndex.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const docs = await getCollection("docs", (entry) => entry.data.section === "instances");
+const docsById = new Map(docs.map((entry) => [entry.id, entry]));
+
+const instanceDefinitions = [
+  {
+    id: "instances/galaxy-workflow-foundry",
+    eyebrow: "Original implementation",
+    asset: "foundry-rings-galaxy-workflow.svg",
+    summary:
+      "Turns papers, Nextflow, CWL, interviews, and free-form designs into tested Galaxy workflows. Its application layer contributes source-aware kinds, Galaxy tool knowledge, ordered Pipelines, cast skill targets, and a two-stage gxwf and Planemo check.",
+    alt: "Galaxy Workflow Foundry responsibility rings showing workflow sources, local kinds and facets, workflow construction, cast Pipelines, and executable validation around the shared Pattern and foundry-lib core.",
+  },
+  {
+    id: "instances/topological-data-analysis-bioinformatics-foundry",
+    eyebrow: "Active reference build",
+    asset: "foundry-rings-tda-bioinformatics.svg",
+    summary:
+      "Hardens frontier topological data analysis into reproducible bioinformatics practice. Its application layer ties methods and papers to packages, locked environments, recipes, replication evidence, and its first Mold for scoring candidate structures.",
+    alt: "TDA Bioinformatics Foundry responsibility rings showing its method corpus, local kinds and facets, candidate-structure scoring Mold, reproducible environments, and replication evidence around the shared Pattern and foundry-lib core.",
+  },
+  {
+    id: "instances/statistical-genomics-foundry",
+    eyebrow: "Empirical referee",
+    asset: "foundry-rings-statistical-genomics.svg",
+    summary:
+      "Keeps statistical-genomics work productive without allowing plausible reasoning to certify itself. Established methods and cautionary failures ground cast referee skills that critique analyses today and work toward empirical calibration.",
+    alt: "Statistical Genomics Foundry responsibility rings showing good methods and cautionary failures, local statistical kinds and facets, audit actions, referee skills, and empirical calibration around the shared Pattern and foundry-lib core.",
+  },
+];
+
+const instances = instanceDefinitions.map((definition) => {
+  const entry = docsById.get(definition.id);
+  if (!entry) throw new Error(`Missing instance profile: ${definition.id}`);
+  return { ...definition, entry };
+});
 ---
 <Base title="Instances" description="Three Foundries that realize, test, and harden the pattern across distinct domains.">
-  <SectionIndex
-    section="instances"
-    kicker="Instances"
-    title="Instances"
-    intro="The pattern under pressure. Three Foundries share a substrate and extend it differently per domain. The TDA Bioinformatics Foundry is the current rigorous reference build: it is actively hardening the shared machinery and feeding those improvements back into the other instances."
-  />
+  <div class="instances-landing" data-pagefind-body>
+    <header class="instances-hero">
+      <div>
+        <p class="kicker">Instances · the pattern under pressure</p>
+        <h1>The center stays fixed.<br /><span>The application does not.</span></h1>
+      </div>
+      <div class="instances-intro">
+        <p>
+          Each Foundry inherits the same compact Pattern and <code>foundry-lib</code> core. The
+          larger application layer supplies the corpus, vocabulary, actions, delivery shape, and
+          meaning of correct that only its domain can define.
+        </p>
+        <a href={`${base}/pattern/anatomy-of-an-instance/`}>
+          Read the shared anatomy <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="instance-sequence">
+      {instances.map((instance, index) => (
+        <article class:list={["instance-row", { "instance-row--reverse": index % 2 === 1 }]}>
+          <div class="instance-copy">
+            <p class="instance-eyebrow">{instance.eyebrow}</p>
+            <h2>
+              <a href={`${base}/${instance.entry.id}/`}>{instance.entry.data.title}</a>
+            </h2>
+            <p class="instance-summary">{instance.summary}</p>
+            <p class="instance-check">
+              <span>External check</span>
+              {instance.entry.data.check}
+            </p>
+            <a class="instance-link" href={`${base}/${instance.entry.id}/`}>
+              Open the instance profile <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <figure class="instance-visual">
+            <div
+              class="instance-diagram-scroll"
+              role="region"
+              aria-label={`${instance.entry.data.title} responsibility-ring diagram; scroll horizontally on a narrow screen`}
+              tabindex="0"
+            >
+              <img
+                src={`${base}/diagrams/${instance.asset}`}
+                alt={instance.alt}
+                width="960"
+                height="720"
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </div>
+            <figcaption>
+              The compact core stays shared; this Foundry owns everything named in the application layer.
+            </figcaption>
+          </figure>
+        </article>
+      ))}
+    </div>
+
+    <aside class="comparison-callout">
+      <div>
+        <p>What actually transfers?</p>
+        <h2>Compare the seams, not the surface vocabulary.</h2>
+      </div>
+      <a href={`${base}/instances/the-diff/`}>
+        Read the three-way diff <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+  </div>
 </Base>
+
+<style>
+  .instances-landing {
+    padding-top: clamp(1.75rem, 5vw, 4.5rem);
+  }
+
+  .instances-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr);
+    gap: clamp(2rem, 7vw, 5.5rem);
+    align-items: end;
+    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+  }
+
+  .instances-hero h1 {
+    max-width: 15ch;
+    margin-top: 1.2rem;
+    font-size: clamp(2.75rem, 5.3vw, 4.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-transform: uppercase;
+  }
+
+  .instances-hero h1 span {
+    color: var(--ember);
+  }
+
+  .instances-intro {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--ember);
+  }
+
+  .instances-intro p {
+    margin: 0;
+    color: var(--steel);
+    font-size: 1.03rem;
+    line-height: 1.65;
+  }
+
+  .instances-intro code {
+    color: var(--glow);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+  }
+
+  .instances-intro a,
+  .instance-link,
+  .comparison-callout > a {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .instance-sequence {
+    display: grid;
+    gap: clamp(4rem, 10vw, 8rem);
+  }
+
+  .instance-row {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.67fr) minmax(0, 1.33fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .instance-row--reverse {
+    grid-template-columns: minmax(0, 1.33fr) minmax(16rem, 0.67fr);
+  }
+
+  .instance-row--reverse .instance-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .instance-row--reverse .instance-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .instance-eyebrow,
+  .comparison-callout p {
+    margin: 0 0 0.8rem;
+    color: var(--ember);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .instance-copy h2 {
+    margin: 0;
+    font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+
+  .instance-copy h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .instance-copy h2 a:hover {
+    color: var(--link);
+  }
+
+  .instance-summary {
+    margin: 1.25rem 0 0;
+    color: var(--steel);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .instance-check {
+    margin: 1.35rem 0 0;
+    padding-top: 1rem;
+    color: var(--ash);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    border-top: 1px solid var(--rule);
+  }
+
+  .instance-check span {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .instance-visual {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .instance-diagram-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    background: var(--soot);
+    box-shadow: 0 32px 70px -48px rgba(226, 85, 43, 0.82);
+  }
+
+  .instance-diagram-scroll:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 4px;
+  }
+
+  .instance-diagram-scroll img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .instance-visual figcaption {
+    padding: 0.75rem 0.25rem 0;
+    color: var(--ash);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .comparison-callout {
+    display: flex;
+    gap: 2rem;
+    align-items: end;
+    justify-content: space-between;
+    margin-top: clamp(5rem, 12vw, 9rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+    border-top: 3px solid var(--ember);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .comparison-callout h2 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(1.85rem, 4vw, 3rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .comparison-callout > a {
+    flex: none;
+    margin: 0 0 0.2rem;
+  }
+
+  @media (max-width: 48rem) {
+    .instances-hero,
+    .instance-row,
+    .instance-row--reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .instances-hero {
+      gap: 2rem;
+    }
+
+    .instances-hero h1 {
+      font-size: clamp(2.6rem, 11vw, 4rem);
+    }
+
+    .instance-row--reverse .instance-copy,
+    .instance-row--reverse .instance-visual {
+      grid-column: 1;
+    }
+
+    .instance-row--reverse .instance-copy {
+      grid-row: 1;
+    }
+
+    .instance-row--reverse .instance-visual {
+      grid-row: 2;
+    }
+
+    .instance-diagram-scroll img {
+      width: 44rem;
+      max-width: none;
+    }
+
+    .comparison-callout {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
