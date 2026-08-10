@@ -34,6 +34,7 @@ Home  ............................. the bet in one breath + three doors
 │   ├── Skills: Package, Not Source ★ flagship — "the problems with skills"      [NET-NEW]
 │   ├── The Two Assets ........... provenance (universal) + the enforced check    [NET-NEW]
 │   ├── The Explainer Is the Source  the third plank — why the KB is human-legible [NET-NEW]
+│   ├── The Edge Has a Shape ...... why the boundary needs a domain-specific model [NET-NEW]
 │   ├── FAIR Skills ............... the outside witness — FAIR converged on R1.2/R1.3 [was blog; de-dated]
 │   └── Comparisons .............. Part A positioning (stable) + Part B landscape (dated, refreshed) [pull: comparisons Part A + B]
 │
@@ -53,10 +54,11 @@ The abstraction's whole weight rests on two net-new pages: **What a Foundry Need
 (Pattern) and **The Diff** (Instances). The substrate is what survives across all three foundries;
 what each domain extends it with varies — and those two pages are where that contrast is made explicit. The
 flagship **Skills: Package, Not Source** is the front door to The Case; **Blind
-Regeneration** is its evidence. The Case's three argument planks run 1–3 (inversion → the
-two assets → the human surface), then **FAIR Skills** at 4 as the *outside witness* — the
-only page that argues from someone else's standard rather than from our own derivation —
-before the two map pages at 5–6. **The Explainer Is the Source** is the third plank, and the
+Regeneration** is its evidence. The Case's four argument planks run 1–4 (inversion → the
+two assets → the human surface → the domain-shaped boundary), then **FAIR Skills** at 5 as
+the *outside witness* — the only page that argues from someone else's standard rather than
+from our own derivation — before the field map, **Comparisons**, at 6. **The Explainer Is the Source**
+is the third plank, and the
 only one arguing for a *reader*, so the KB's "read and learned by a
 human" clause is defended rather than asserted. **Comparisons** carries the one dated survey as its Part B —
 a periodically-refreshed landscape snapshot — kept in The Case, not the Pattern, so the

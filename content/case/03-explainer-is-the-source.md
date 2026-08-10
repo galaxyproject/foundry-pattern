@@ -284,4 +284,6 @@ next of it.
 
 The skill is the package. The explainer is the source.
 
-For the machinery, see [[the-model]]; to build one, [[setting-up-a-foundry]].
+For why that source must model the domain's boundary rather than merely collect its pages,
+continue to [[the-edge-has-a-shape]]. For the machinery, see [[the-model]]; to build one,
+[[setting-up-a-foundry]].

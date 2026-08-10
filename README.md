@@ -44,7 +44,10 @@ content/
   case/            ← The Case: the argument
     01-skills-package-not-source.md   ★ flagship
     02-the-two-assets.md              provenance (universal) + the enforced check
-    03-comparisons.md                 compile-time-with-provenance vs runtime
+    03-explainer-is-the-source.md     why the KB has a human surface
+    04-the-edge-has-a-shape.md        the domain-shaped boundary
+    05-fair-skills.md                 the outside witness
+    06-comparisons.md                 compile-time-with-provenance vs runtime
   instances/       ← thin profiles + link-out, and the diff that justifies the pattern
     galaxy-workflow-foundry.md
     topological-data-analysis-bioinformatics-foundry.md
