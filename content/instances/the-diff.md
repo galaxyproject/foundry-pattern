@@ -44,7 +44,7 @@ The result is a smaller claim than this page once made—and a stronger one.
       <tr>
         <th scope="row">Delivery</th>
         <td>Cast skills composed into mature, ordered Pipelines</td>
-        <td>A typed corpus and authored Mold; casting is not implemented yet</td>
+        <td>A typed corpus and its first authored Mold for scoring candidate structures</td>
         <td>Committed standalone referee skills; composition remains optional</td>
       </tr>
       <tr>

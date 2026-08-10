@@ -26,7 +26,7 @@ That separation is intentionally stricter than the early Statistical Genomics ar
 
 ## Corpus and hardening work
 
-The live corpus already includes TDA methods and surveys, upstream software profiles, reproducible environments with pinned Pixi manifests and locks, build recipes, replication experiments, and an initial Mold. The replication records pin executable external repositories and evidence; the environment contract prevents a study from calling itself complete before a corresponding runnable environment has produced evidence.
+The live corpus already includes TDA methods and surveys, upstream software profiles, reproducible environments with pinned Pixi manifests and locks, build recipes, replication experiments, and its first authored Mold for scoring candidate structures. The replication records pin executable external repositories and evidence; the environment contract prevents a study from calling itself complete before a corresponding runnable environment has produced evidence.
 
 The external correctness check is still domain-specific and evolving. What is already hardened is the knowledge and reproducibility machinery around it: strict frontmatter, controlled vocabularies, resolvable links, companion-file checks, generated-manifest drift checks, citation evidence, typechecking, corpus tests, and built-output checks.
 

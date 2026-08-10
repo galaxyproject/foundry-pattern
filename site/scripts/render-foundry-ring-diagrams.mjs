@@ -1,0 +1,159 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dataRoot = path.join(siteRoot, 'src', 'data', 'instances');
+const outputRoot = path.join(siteRoot, 'public', 'diagrams');
+
+const instances = [
+  {
+    slug: 'galaxy-workflow-foundry',
+    asset: 'foundry-rings-galaxy-workflow.svg',
+    title: 'GALAXY WORKFLOW FOUNDRY',
+    subtitle: 'Construct and test Galaxy and CWL workflows',
+    corpus: ['IWC and source-workflow exemplars', 'tool interfaces · schemas · prompts'],
+    facets: ['source · target · tool', 'CLI · topic · prompt'],
+    action: ['paper · Nextflow · CWL · interview', 'into tested workflow artifacts'],
+    delivery: ['cast skills composed into', 'mature ordered Pipelines'],
+    check: ['gxwf design validation', 'then Planemo execution'],
+    caption: 'Application layer: workflow construction, tool resolution, composition, and executable validation.',
+  },
+  {
+    slug: 'topological-data-analysis-bioinformatics-foundry',
+    asset: 'foundry-rings-tda-bioinformatics.svg',
+    title: 'TDA BIOINFORMATICS FOUNDRY',
+    subtitle: 'Harden frontier TDA into reproducible practice',
+    corpus: ['methods · papers · packages', 'recipes · runnable environments'],
+    facets: ['method · application', 'modality'],
+    action: ['score candidate structures', 'and harden frontier methods'],
+    delivery: ['typed corpus + first Mold', 'score candidate structures'],
+    check: ['locked environments', 'plus replication evidence'],
+    caption: 'Application layer: scientific methods, software health, environments, recipes, and replication.',
+  },
+  {
+    slug: 'statistical-genomics-foundry',
+    asset: 'foundry-rings-statistical-genomics.svg',
+    title: 'STATISTICAL GENOMICS FOUNDRY',
+    subtitle: 'Audit statistical-genomics claims and methods',
+    corpus: ['established-good methods', 'plus cautionary failure cases'],
+    facets: ['family · role', 'domain · topic'],
+    action: ['audit claims, assumptions', 'and invalidity patterns'],
+    delivery: ['committed standalone', 'critique / referee skills'],
+    check: ['critique today', 'empirical calibration is the target'],
+    caption: 'Application layer: referee actions, failure patterns, and an increasingly empirical verdict.',
+  },
+];
+
+function escapeXml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function wrapItems(items, maxCharacters = 34) {
+  const lines = [];
+  let current = '';
+
+  for (const item of items) {
+    const candidate = current ? `${current} · ${item}` : item;
+    if (current && candidate.length > maxCharacters) {
+      lines.push(current);
+      current = item;
+    } else {
+      current = candidate;
+    }
+  }
+
+  if (current) lines.push(current);
+  return lines;
+}
+
+function loadLocalKinds(slug) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(dataRoot, slug, 'kinds.json'), 'utf8'));
+  return manifest.kinds
+    .filter((kind) => kind.layer === 'instance')
+    .map((kind) => kind.title);
+}
+
+function node({ cx, cy, width, label, lines }) {
+  const lineHeight = 17;
+  const height = 35 + lines.length * lineHeight;
+  const top = cy - height / 2;
+  const labelY = top + 20;
+  const detailStart = labelY + 19;
+
+  return `
+    <g text-anchor="middle">
+      <rect class="node" x="${cx - width / 2}" y="${top}" width="${width}" height="${height}" rx="6"/>
+      <text class="node-label" x="${cx}" y="${labelY}">${escapeXml(label)}</text>
+      ${lines.map((line, index) => `<text class="node-detail" x="${cx}" y="${detailStart + index * lineHeight}">${escapeXml(line)}</text>`).join('\n      ')}
+    </g>`;
+}
+
+function render(instance) {
+  const localKinds = wrapItems(loadLocalKinds(instance.slug));
+  const nodes = [
+    { cx: 480, cy: 153, width: 410, label: 'DOMAIN CORPUS', lines: instance.corpus },
+    { cx: 184, cy: 286, width: 288, label: 'LOCAL KINDS', lines: localKinds },
+    { cx: 776, cy: 286, width: 288, label: 'LOCAL FACETS', lines: instance.facets },
+    { cx: 184, cy: 493, width: 288, label: 'DOMAIN ACTION', lines: instance.action },
+    { cx: 776, cy: 493, width: 288, label: 'DELIVERY SHAPE', lines: instance.delivery },
+    { cx: 480, cy: 628, width: 440, label: 'MEANING OF CORRECT', lines: instance.check },
+  ];
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">${escapeXml(instance.title)} responsibility rings</title>
+  <desc id="desc">The Foundry Pattern is a small center, surrounded by shared foundry-lib mechanics and the worked Astro composition. A much larger outer application layer names this Foundry's corpus, local kinds, facets, domain action, delivery shape, and correctness check.</desc>
+  <!-- Generated by scripts/render-foundry-ring-diagrams.mjs. Do not edit directly. -->
+  <defs>
+    <linearGradient id="heat" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffc06a"/>
+      <stop offset="0.45" stop-color="#f5793a"/>
+      <stop offset="1" stop-color="#b8331a"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#080a0c" flood-opacity="0.48"/>
+    </filter>
+    <style>
+      .display { font-family: "Arial Narrow", "Roboto Condensed", sans-serif; font-weight: 700; letter-spacing: .035em; }
+      .mono { font-family: "Space Mono", ui-monospace, monospace; }
+      .micro { fill: #ff9d4d; font-family: "Space Mono", ui-monospace, monospace; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+      .detail { fill: #a4abb4; font-family: "Space Mono", ui-monospace, monospace; font-size: 11px; }
+      .node { fill: #262b32; stroke: #59616c; stroke-width: 1.5; }
+      .node-label { fill: #f1f4f7; font-family: "Arial Narrow", "Roboto Condensed", sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .035em; }
+      .node-detail { fill: #a4abb4; font-family: "Space Mono", ui-monospace, monospace; font-size: 10.5px; }
+    </style>
+  </defs>
+
+  <rect width="960" height="720" rx="24" fill="#111419"/>
+  <path d="M0 4H960" stroke="url(#heat)" stroke-width="8"/>
+  <text class="micro" x="48" y="42">CONCRETE FOUNDRY · INSTANCE-OWNED APPLICATION</text>
+  <text class="display" x="48" y="76" fill="#f1f4f7" font-size="29">${escapeXml(instance.title)}</text>
+  <text class="detail" x="48" y="99">${escapeXml(instance.subtitle)}</text>
+
+  <circle cx="480" cy="390" r="270" fill="#20252b" stroke="#434a54" stroke-width="2" filter="url(#softShadow)"/>
+  <circle cx="480" cy="390" r="126" fill="#2b3138" stroke="#e2552b" stroke-width="2"/>
+  <circle cx="480" cy="390" r="56" fill="#ad4226" stroke="#ff9d4d" stroke-width="2"/>
+
+  ${nodes.map(node).join('\n  ')}
+
+  <g text-anchor="middle">
+    <text class="display" x="480" y="312" fill="#f1f4f7" font-size="25">foundry-lib</text>
+    <text class="display" x="480" y="398" fill="#ffffff" font-size="21">Pattern</text>
+  </g>
+
+  <text class="detail" x="480" y="699" text-anchor="middle">${escapeXml(instance.caption)}</text>
+</svg>
+`;
+}
+
+fs.mkdirSync(outputRoot, { recursive: true });
+for (const instance of instances) {
+  fs.writeFileSync(path.join(outputRoot, instance.asset), render(instance));
+}
+
+console.log(`rendered ${instances.length} Foundry responsibility-ring diagrams`);

@@ -201,6 +201,45 @@ article.prose::before {
   --tw-prose-td-borders: var(--rule);
   max-width: 72ch;
 }
+
+/* Anatomy of an Instance — abstract ownership rings. */
+.foundry-responsibility-rings {
+  margin: 2rem 0 3rem;
+}
+
+.foundry-rings-scroll {
+  overflow-x: auto;
+  background: var(--soot);
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  box-shadow: 0 28px 64px -45px rgba(226, 85, 43, 0.8);
+}
+
+.foundry-rings-scroll:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 4px;
+}
+
+.foundry-rings-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.foundry-responsibility-rings figcaption {
+  padding: 0.85rem 0.3rem 0;
+  color: var(--ash);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .foundry-rings-scroll img {
+    width: 44rem;
+    max-width: none;
+  }
+}
 /* reading-page title vs lead: a stronger hierarchy, echoing the section index */
 .prose :where(h1):not(:where([class~="not-prose"] *)) {
   font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3rem);
