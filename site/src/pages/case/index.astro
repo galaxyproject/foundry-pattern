@@ -31,6 +31,11 @@ const branches = [
     label: "Structure + participation",
     summary: "Why the source must remain intelligible to the people responsible for it.",
   },
+  {
+    ...casePage("the-edge-has-a-shape"),
+    label: "Boundary + collaboration",
+    summary: "Why advancing a field still requires a shared, domain-specific model of its edge.",
+  },
 ];
 
 const fair = {
@@ -61,7 +66,7 @@ const comparison = {
           portable artifacts.
         </p>
         <p>
-          Start with the claim. From there, follow either of its consequences, approach
+          Start with the claim. From there, follow any of its three consequences, approach
           it through FAIR, or locate it in the surrounding field.
         </p>
       </div>
@@ -73,7 +78,7 @@ const comparison = {
           <p class="section-label">The main path</p>
           <h2 id="argument-title">Follow the argument</h2>
         </div>
-        <p>One starting point, followed by two branches. The branches deepen different consequences; neither is a prerequisite for the other.</p>
+        <p>One starting point, followed by three branches. The branches deepen different consequences; none is a prerequisite for another.</p>
       </div>
 
       <a class="trailhead" href={thesis.href}>
@@ -131,7 +136,7 @@ const comparison = {
 
       <div class="field-route">
         <a class="field-stop" href={comparison.href}>
-          <span class="path-index">05</span>
+          <span class="path-index">06</span>
           <span class="path-role">{comparison.label}</span>
           <strong>{comparison.title}</strong>
           <span>{comparison.summary}</span>
@@ -315,20 +320,32 @@ const comparison = {
 
   .path-fork {
     position: relative;
-    width: calc(50% + 1px);
+    width: calc(66.6667% + 1px);
     height: 4.25rem;
     margin: 0 auto;
-    border-left: 1px solid var(--ember);
     border-bottom: 1px solid var(--ember);
+  }
+
+  .path-fork::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    content: "";
+    border-left: 1px solid var(--ember);
   }
 
   .path-fork::after {
     position: absolute;
-    right: 0;
-    bottom: -1px;
-    width: 50%;
+    bottom: -0.3rem;
+    left: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
     content: "";
-    border-bottom: 1px solid var(--ember);
+    background: var(--paper);
+    border: 1px solid var(--ember);
+    border-radius: 50%;
+    transform: translateX(-50%);
   }
 
   .path-fork span::before,
@@ -353,7 +370,7 @@ const comparison = {
 
   .branch-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1rem, 3vw, 2rem);
   }
 
@@ -518,9 +535,11 @@ const comparison = {
     .path-fork {
       width: 1px;
       height: 2.5rem;
+      border-left: 1px solid var(--ember);
       border-bottom: 0;
     }
 
+    .path-fork::before,
     .path-fork::after,
     .path-fork span::before,
     .path-fork span::after {

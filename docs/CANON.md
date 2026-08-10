@@ -145,13 +145,13 @@ Pattern bets on **compile-time grounding with provenance** — a deterministic p
 casts selected KB slices into target artifacts, provenance is recorded, drift becomes
 mechanically detectable. Runtime fetch augments, never replaces, compiled grounding.
 
-## The Case's four planks (page order)
+## The Case's five planks (page order)
 
-The Case develops its argument, then locates it in the field through Comparisons. The
+The Case develops its five-plank argument, then locates it in the field through Comparisons. The
 planks build: **1 the inversion** (skills-as-source is the wrong choice) → **2 the two
 assets** (what survives instead: provenance + the enforced check) → **3 the human surface**
-→ **4 the outside witness**. Planks 1–2 are the thesis above; 3–4 add these claims and
-carry their own tone rules.
+→ **4 the domain-shaped boundary** → **5 the outside witness**. Planks 1–2 are the thesis
+above; 3–5 add these claims and carry their own tone rules.
 
 **Plank 3 — the human surface ("The Explainer Is the Source").** Defends the KB's *"read
 and learned by a human"* clause, which the substrate only ever asserted. The clause needs an
@@ -175,7 +175,19 @@ critique is conceded: the pattern has no comprehension gate (Litt's quiz is the 
 lacks). The full citations for the two refutations live in the `human-surface-evidence`
 memory note.
 
-**Plank 4 — the outside witness ("FAIR Skills: The Same Lesson, Twice").** Reasoning only
+**Plank 4 — the domain-shaped boundary ("The Edge Has a Shape").** Grants the strongest
+future-model premise: the model is not a human-sized wedge but may come to span the circle
+of recorded human knowledge. The Foundry still has work because coverage is not a shared
+coordinate system for progress. The boundary has domain-specific concepts, relations,
+evidence, actions, failure modes, and checks. Flat files, RAG, and a catch-all wiki/graph
+may all participate, but none is sufficient alone: files are a persistence format, RAG is
+an access mechanism, and a universal ontology loses resolution precisely where expert work
+begins. The Foundry is a domain-owned, executable model of one edge, shared by humans and
+agents. The circle/changed-view metaphor is explicitly credited to Matt Might; the AGI port
+is ours, never attributed to him. The page must also concede that this site's KB uses plain
+files — the distinction is logical model vs. physical storage, not rich format vs. Markdown.
+
+**Plank 5 — the outside witness ("FAIR Skills: The Same Lesson, Twice").** Reasoning only
 from what survives as models improve, the Case landed on two of FAIR's own reusability
 sub-principles: **provenance ↔ R1.2** and **the enforced check ↔ R1.3**. Non-negotiable tone
 rules, because FAIR has fifteen sub-principles and "we hit most" is what a failing analogy

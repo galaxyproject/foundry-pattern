@@ -2,14 +2,17 @@
 title: "FAIR Skills: The Same Lesson, Twice"
 description: The FAIR principles were written in 2016 for a traceability crisis research data had already lived through. Reasoning only from what survives as models improve, The Case landed on two of FAIR's own reusability sub-principles. A skill authored as its own source is un-FAIR by construction; a Foundry makes FAIRness fall out of the build.
 section: case
-order: 4
+order: 5
 ---
 
 # FAIR Skills: The Same Lesson, Twice
 
-The three planks before this one were derived from a single question: what survives as
-models improve. The answer was [[the-two-assets|provenance and an enforced check]], and
-nothing in that derivation went looking for outside support.
+The four planks before this one were derived from two connected questions: what survives as
+models improve, and what lets humans and agents
+[[the-edge-has-a-shape|push at the boundary together]]. The first answer was
+[[the-two-assets|provenance and an enforced check]]; the second was a structured,
+domain-specific source both can work against. Nothing in those derivations went looking for
+outside support.
 
 It has some, and from a field that got there a decade earlier. In 2016 the research-data
 community published the [FAIR principles](https://www.go-fair.org/fair-principles/) —
