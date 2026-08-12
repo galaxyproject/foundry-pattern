@@ -10,8 +10,10 @@ and the shared vocabulary every cast carries, so pin it before anything answers 
 the engineering substrate (Parts 2–4: reading surface, frontmatter contract, registries +
 validator + CI), which is inherited — partly INSTALLED from @galaxy-foundry packages and
 partly re-stood-up as known machinery, a split "The shared substrate" below draws and the
-closing section grades. Then the rest of the domain knowledge (Parts 5–8: corpus, Molds, the
-external check, composition), which only your domain can supply.
+closing section grades. Then the domain and publication work (Parts 5–10: corpus, Molds, casting,
+publishing,
+the external check, composition). The publication wiring is known machinery; the knowledge,
+targets, checks, and composition it exposes are your domain's.
 
 Do not read Parts 2–4 as one all-at-once site launch. The first reviewable loop is deliberately
 small: the glossary, one explicit collection row, one kind with one real note, one content-reader
@@ -1163,7 +1165,37 @@ make its configuration look anticipated.
   commit the bundle only when committed casts are part of the instance's distribution contract.
 
 
-PART 8 — BUILD THE EXTERNAL CHECK
+PART 8 — PUBLISH COMMITTED CAST SKILLS
+
+Make the runtime artifact installable without turning runtime packaging into a second source of
+truth.
+
+- A target is real when `casts/<target>/_target.yml` exists. Discover targets from those files and
+  resolve each bundle through the SAME target-layout API the caster uses; keep no target list,
+  skill list, or hand-restated `skills/<mold>/` convention in the site.
+- When one target emits the portable Agent Skills core, keep ONE generated tree:
+  `casts/<target>/skills/<mold>/SKILL.md` plus its references and `_provenance.json`. Put thin
+  runtime plugin manifests beside that tree and repository marketplace manifests at the root.
+  Claude Code and Codex metadata may both point to one tree; do not create a second runtime-named
+  target unless the artifact format or assembly policy differs.
+- Keep generated `SKILL.md` frontmatter in the portable core required by every consumer. Runtime
+  invocation syntax, marketplace names, display metadata, and update commands belong in plugin
+  manifests and usage documentation, not in the skill body.
+- Add `/usage/` and one static route per committed skill. Read display name and description from
+  `SKILL.md`; read packaged references and provenance from the bundle; link the artifact back to
+  its source Mold. Offer both plugin installation and a one-skill copy fallback.
+- Every filesystem inventory function TAKES an explicit repository root. The Astro adapter obtains
+  it from Astro's configured project root. Never count `../` from `import.meta.url`: production
+  prerendering bundles source modules at a different depth, and the failure is a green build with
+  an empty catalog.
+- Check publication in both directions: both runtime manifests resolve to the same existing skill
+  tree; every skill directory contains `SKILL.md`; portable frontmatter carries only the shared
+  fields; every surfaced provenance destination exists; and built `/usage/<target>/<skill>/`
+  routes equal the committed inventory. Assert the inventory is non-empty so discovery cannot
+  silently pass by finding nothing.
+
+
+PART 9 — BUILD THE EXTERNAL CHECK
 
 Decide what "correct" means in your domain and what can decide it. This is the sharpest, most
 domain-specific part; the substrate deliberately leaves it open, so paths below are structural,
@@ -1181,7 +1213,7 @@ not a fixed tool.
   is low is the work-list.
 
 
-PART 9 — COMPOSE, IF THE WORK IS SEQUENTIAL
+PART 10 — COMPOSE, IF THE WORK IS SEQUENTIAL
 
 Where a domain's task is an inherently multi-step journey, compose Molds into an ordered
 end-to-end protocol and orchestrate them; a domain whose actions stand alone needs no such layer.
@@ -1190,7 +1222,8 @@ Keep composition optional and the individual Molds standalone.
 
 INHERITED vs. SUPPLIED
 
-Parts 2–4 are the substrate, and they now arrive in three grades rather than one:
+Parts 2–4 and the publication wiring in Part 8 are the substrate, and they now arrive in three
+grades rather than one:
 
   INSTALLED   The @galaxy-foundry capabilities this instance actually reaches. Not re-implemented,
               copied or mirrored — dependencies selected by capability. The reader-and-contract
@@ -1204,7 +1237,8 @@ Parts 2–4 are the substrate, and they now arrive in three grades rather than o
   MECHANICAL  Re-stood-up rather than installed, because it is wiring rather than a format: the
               site/ Astro app, the one-schema-two-consumers arrangement, the types/ directory
               layout, the vitest validator, the ci.yml/deploy.yml workflows, the repo-root anchor
-              and the test that enforces it.
+              and the test that enforces it, and the target-driven cast catalog plus thin runtime
+              manifests.
   YOURS       The halves the packages deliberately decline. Which kinds exist and what each
               requires; your facet vocabulary; your reference `kinds`; your link aliases, routes
               and unresolved-link policy; your license COHERENCE rules; your base envelope, ported
@@ -1232,7 +1266,7 @@ classes of drift; retain a small check that documents and protects that structur
 `shellBase` is the authoritative normalization rule. Each instance supplies one `lib/site-base.ts`
 composition point beside `site-identity.ts`, and all pages and components import from it.
 
-Part 1 and Parts 5–8 are the domain — but even the vocabulary starts from a shared spine: the
+Part 1 and Parts 5–7 and 9–10 are the domain — but even the vocabulary starts from a shared spine: the
 substrate terms in Part 1 are inherited from the pattern glossary and the stack terms from the
 Astro-Stack Glossary. The terms beyond them, the corpus, the Molds, and the external check that
 defines what "correct" means here are yours to supply. That last one is the part no other instance
