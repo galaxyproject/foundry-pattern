@@ -18,9 +18,10 @@ order: 7
 | 3. Stand up the reader's surface | A navigable, self-documenting source of truth |
 | 4. Author one action | A typed Mold with resolvable references |
 | 5. Cast one target | A reproducible artifact with provenance |
-| 6. Build the external check | An independent way to decide whether the resulting work is trustworthy |
-| 7. Compose only if needed | An explicit orchestration decision, not a default framework layer |
-| 8. Grow from evidence | New knowledge and structure justified by real use |
+| 6. Publish committed casts | One installable artifact tree with a checked, derived catalog |
+| 7. Build the external check | An independent way to decide whether the resulting work is trustworthy |
+| 8. Compose only if needed | An explicit orchestration decision, not a default framework layer |
+| 9. Grow from evidence | New knowledge and structure justified by real use |
 
 ## 1. Frame and ground the domain
 
@@ -82,7 +83,15 @@ The payoff is one surface serving both readers a Foundry has. A human reads the 
 
 **Done when.** The same source, Mold, and target reproduce the same bytes; a check run is inert; links back into the KB have been resolved away; the artifact is self-contained for its intended runtime; and a reviewer can trace every packaged note and companion back to its source. Missing required companions fail, absent recommended companions do not become phantom references, and no companion outside the Kind's eligible layout can be smuggled in by note metadata. When the artifact is wrong, the repair happens in the Mold, its references, its Kind, or the target rules — never by hand-editing the cast.
 
-## 6. Build the external check
+## 6. Publish committed casts
+
+**Goal.** Make a runtime artifact installable without turning runtime packaging or the usage site into a second source of truth.
+
+**Produce.** Treat publication as an adapter around the cast, not as another cast. When several runtimes consume the same Agent Skills core, keep one generated `skills/<mold>/SKILL.md` tree and place each runtime's thin plugin manifest around it; create another target only when its artifact format or assembly policy differs. Derive the install-and-use catalog from the same target declarations and bundle-path resolver the caster uses. Read committed skill frontmatter and provenance, publish one route per real bundle, and link it back to the source Mold. Make filesystem discovery accept an explicit repository root supplied by the site adapter rather than counting parent directories from a source module.
+
+**Done when.** Every runtime manifest points at the same existing generated tree; every skill directory contains the target document; every surfaced provenance destination exists; and built usage routes exactly cover a non-empty committed cast inventory. A successful static build is not sufficient evidence: an empty catalog is valid HTML and must fail an explicit assertion.
+
+## 7. Build the external check
 
 **Goal.** Decide what *correct* means for work performed with the artifact and what can judge it independently of the process that produced it.
 
@@ -90,7 +99,7 @@ The payoff is one surface serving both readers a Foundry has. A human reads the 
 
 **Done when.** Work cannot count as trusted merely because the producing process says it succeeded. The check has a defined input, verdict, and failure path, and the Foundry makes clear what the check covers and what remains outside its reach. See [[anatomy-of-an-instance]] and [[the-two-assets]].
 
-## 7. Compose only if the work is sequential
+## 8. Compose only if the work is sequential
 
 **Goal.** Add orchestration only where the domain's work genuinely consists of ordered actions and handoffs.
 
@@ -98,7 +107,7 @@ The payoff is one surface serving both readers a Foundry has. A human reads the 
 
 **Done when.** Every transition has a reason and a defined handoff, individual Molds remain independently understandable, and a domain with standalone actions carries no ceremonial pipeline layer. Composition is an extension, not evidence that a Foundry is more complete.
 
-## 8. Grow from evidence
+## 9. Grow from evidence
 
 **Goal.** Expand the Foundry through observed needs rather than anticipated completeness.
 
