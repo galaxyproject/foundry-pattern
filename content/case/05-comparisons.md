@@ -7,10 +7,6 @@ order: 5
 
 # Comparisons
 
-Where the Foundry Pattern sits relative to adjacent approaches. Every system
-here is good at what it does; the goal is to *locate* the pattern, not diminish
-anyone. We claim distinctness only on axes we can defend.
-
 This page comes in two parts, with **deliberately different decay rates** — the
 same separate-decay-rates discipline a Mold's sibling files use, where a stable
 `index.md` holds and an append-only `refinements/` journal accretes:
@@ -23,13 +19,6 @@ same separate-decay-rates discipline a Mold's sibling files use, where a stable
   demand as a dated sweep, not continuously edited.** It ages on purpose — an
   undated "state of the art" claim rots silently; a dated one just gets old
   visibly, which is honest.
-
-The recurring axis across all of these is *when* the knowledge base meets the
-skill: **runtime** (the agent fetches or retrieves when it decides it needs to)
-versus **compile time** (a deterministic step bakes selected KB slices into the
-artifact, with provenance). The Foundry Pattern is a
-compile-time-with-provenance design; most deployed approaches are runtime. Keep
-that axis in mind throughout.
 
 ---
 
