@@ -390,6 +390,11 @@ that a note is well-formed.
   differ. The collection table (Part 3) is then the only list of collections in the repo, and
   everything that needs to know where a note lives — the Astro loader, the validator walk, the
   drift checks, the wiki-link map — reads it.
+  A SECOND list is allowed only if it cannot drift. One instance keeps a separate ordered array of
+  collection names because the order decides which of two same-basename notes wins its link map, and
+  proves that array set-equal to the table's keys at compile time — a row added to one and not the
+  other does not build. Two lists nothing compares is the failure this bullet is about, not two
+  lists.
   One route keeps search indexing, tag placement, back navigation, title and summary behavior in
   one answering site. Express genuine per-collection differences as data, and dispatch domain
   furniture on `entry.collection` or the note's `type`.
@@ -397,6 +402,23 @@ that a note is well-formed.
   into one array so they remain a discriminated union; mapping them through a homogeneous list
   widens them to their common shape. Test that the detail route derives its segment from the entry,
   every collection has a table row, and every collection carrying notes reaches content-reader.
+    ONE ROUTE is the invariant; the SEGMENT COMING FROM THE KEY is the preference. They come apart
+  exactly where a collection is not 1:1 with a directory, which Part 3 permits on purpose. One
+  instance holds two kinds in content/cli — `<tool>/index.md` is a cli-tool and every file beside it
+  is one of that tool's commands — published as /cli/<tool>/ and /cli/<tool>/<cmd>, where the URL
+  says the command belongs to the tool. Keyed segments put those in two namespaces, /cli-tools/ and
+  /cli-commands/, splitting a tool from its own commands; the ways out are merging two kinds into
+  one schema or moving live URLs, and both cost more than the mapping saves. There, take the segment
+  from the note's content-relative id through one flat site/src/pages/[...slug].astro. Still one
+  route, still one table, and the directory rather than the key is the namespace.
+    Each shape leaks differently, so test the one you took. A flat route mapping over EVERY note in
+  every collection gets reachability by construction — a row added to the table publishes its notes
+  with no route edit at all. A keyed route generates from a per-collection LIST, and nothing types
+  that list: the `Record<CollectionName, …>` holding per-collection DATA catches a missing row at
+  compile time, but the explicit `getCollection` spread above it is hand-written, and a collection
+  missing from it typechecks and builds clean. What catches that is a BUILT-OUTPUT rule — walk the
+  table, ask whether every note it routes has a page under dist/ — and not a source rule about the
+  route table, which reads the same either way.
 - INSTALL the reading shell — @galaxy-foundry/site-kit — rather than writing one. What you write
   is site/src/layouts/Base.astro, and it is a COMPOSITION POINT of about fifteen lines: it hands
   SiteShell your identity plus your base and `Astro.url.pathname`, and receives the document
